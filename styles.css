@@ -1,4 +1,4 @@
-/* FreshAccess capstone site — colors & type from the live MVP. */
+/* FreshAccess capstone site: colors and type from the live MVP. */
 :root {
   --navy: #12445f;
   --navy-dark: #0c3349;
@@ -102,13 +102,13 @@ a { color: inherit; }
 }
 .hero-inner {
   position: relative; z-index: 1;
-  max-width: var(--max); margin: 0 auto;
-  padding: 48px 24px 80px;
-  display: grid; gap: 36px;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  max-width: 1280px; margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: grid; gap: 28px;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
   align-items: center;
 }
-.hero-copy { max-width: 560px; }
+.hero-copy { max-width: 520px; }
 .eyebrow {
   margin: 0 0 16px;
   font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
@@ -144,12 +144,13 @@ a { color: inherit; }
   box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
   border: 1px solid rgba(255, 255, 255, .12);
   animation: rise .9s var(--ease) both;
+  width: 100%;
 }
 .hero-visual img {
   width: 100%;
-  max-height: min(420px, 52vh);
-  object-fit: cover;
-  object-position: top left;
+  height: auto;
+  display: block;
+  max-height: none;
 }
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
@@ -223,7 +224,7 @@ a { color: inherit; }
   font-size: 18px; line-height: 1.45; color: var(--ink);
 }
 .quote footer { margin-top: 12px; color: var(--muted); font-size: 15px; font-style: normal; }
-.quote footer::before { content: "— "; }
+.quote footer::before { content: "- "; }
 
 .feature-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
 .feature-list li {
@@ -492,8 +493,7 @@ tr.chosen td { background: var(--teal-tint); font-weight: 600; }
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: 1fr; padding-top: 36px; padding-bottom: 72px; }
-  .hero-visual { max-width: 640px; }
-  .hero-visual img { max-height: 280px; }
+  .hero-visual { max-width: none; }
   .nav-links { display: none; }
   .stats, .grid-4, .metric-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

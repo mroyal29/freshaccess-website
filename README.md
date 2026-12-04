@@ -1,4 +1,4 @@
-# FreshAccess — Capstone project website
+# FreshAccess Capstone project website
 
 Static landing page for the UC Berkeley MIDS (DATASCI 210) FreshAccess Capstone.
 
@@ -21,4 +21,4 @@ In `index.html`, find `VIDEO_ID` in the `#demo` section and replace it with your
 4. Branch: `main` / folder: `/ (root)`
 5. Site URL will be `https://mroyal29.github.io/freshaccess-website/`
 
-No build step — `index.html`, `styles.css`, and `assets/` are the site.
+No build step: `index.html`, `styles.css`, and `assets/` are the site.
