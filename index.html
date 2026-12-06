@@ -48,14 +48,14 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-coral" href="https://we-2de287f3f06547ba8ccbeb857c38397c.ecs.us-east-1.on.aws/" target="_blank" rel="noopener">Open the live demo</a>
-            <a class="btn btn-outline" href="#demo">Watch the video</a>
+            <a class="btn btn-outline" href="mailto:umakrishnan@ischool.berkeley.edu,catalinavillouta@ischool.berkeley.edu,gabriella_tom@ischool.berkeley.edu,vrushtid@ischool.berkeley.edu,mroyal7@ischool.berkeley.edu?subject=FreshAccess%20demo%20access%20code&amp;body=Hi%20FreshAccess%20team%2C%0A%0AI%27d%20like%20an%20access%20code%20for%20the%20live%20demo.%0A%0AThanks%21">Get an access code</a>
           </div>
           <ul class="hero-tags">
             <li>California · CalFresh</li>
             <li>Spanish &amp; English</li>
             <li>Policy-grounded answers</li>
             <li>Rules engine for the math</li>
-            <li>Fills out your application</li>
+            <li>Pre-fills your application (not personal info)</li>
           </ul>
         </div>
         <figure class="hero-visual">
@@ -172,7 +172,7 @@
             </li>
             <li>
               <span class="check" aria-hidden="true">✓</span>
-              <div><strong>Document &amp; application help</strong><span>Upload pay stubs and bills; low-confidence fields are confirmed, not filled silently. Download a pre-filled application packet, FreshAccess never submits for you.</span></div>
+              <div><strong>Document &amp; application help</strong><span>Upload pay stubs and bills; low-confidence fields are confirmed, not filled silently. FreshAccess can pre-fill the paper application from what you said, but personal information is not filled in for you. It never submits for you.</span></div>
             </li>
             <li>
               <span class="check" aria-hidden="true">✓</span>
@@ -180,8 +180,8 @@
             </li>
           </ul>
           <figure class="shot">
-            <img src="assets/widget-demo.png" alt="FreshAccess assistant widget embedded beside a BenefitsCal-style application form, offering Spanish suggested questions." width="800" height="600" />
-            <figcaption>The assistant sits beside the application flow: ask about rules, documents, and timelines without leaving the form.</figcaption>
+            <img src="assets/application-preview.png" alt="SAWS 2 Plus section 6 Household Information Adults: relationships and citizenship filled in; name, date of birth, SSN, and contact fields left blank in yellow." width="800" height="1000" />
+            <figcaption>Download a pre-filled SAWS 2 Plus PDF from the chat. Household facts from the conversation can be written in (relationships, programs, citizenship). Personal information is not filled in for you: name, date of birth, SSN, and contact details stay blank (yellow) for you to complete. FreshAccess never submits for you.</figcaption>
           </figure>
         </div>
 
@@ -189,8 +189,14 @@
           <p><strong>Try the MVP.</strong> Walk through eligibility, policy Q&amp;A, document upload, and county contact, the same demo we show applicants and caseworkers.</p>
           <div class="actions">
             <a class="btn btn-coral" href="https://we-2de287f3f06547ba8ccbeb857c38397c.ecs.us-east-1.on.aws/" target="_blank" rel="noopener">Launch demo</a>
-            <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#demo">Watch video</a>
+            <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:umakrishnan@ischool.berkeley.edu,catalinavillouta@ischool.berkeley.edu,gabriella_tom@ischool.berkeley.edu,vrushtid@ischool.berkeley.edu,mroyal7@ischool.berkeley.edu?subject=FreshAccess%20demo%20access%20code&amp;body=Hi%20FreshAccess%20team%2C%0A%0AI%27d%20like%20an%20access%20code%20for%20the%20live%20demo.%0A%0AThanks%21">Get an access code</a>
           </div>
+        </div>
+
+        <div class="access-box" id="access">
+          <h3>Reach out for an access code</h3>
+          <p>The live demo is private. Click below to open an email to the whole team, and we’ll send you the code.</p>
+          <a class="btn btn-navy" href="mailto:umakrishnan@ischool.berkeley.edu,catalinavillouta@ischool.berkeley.edu,gabriella_tom@ischool.berkeley.edu,vrushtid@ischool.berkeley.edu,mroyal7@ischool.berkeley.edu?subject=FreshAccess%20demo%20access%20code&amp;body=Hi%20FreshAccess%20team%2C%0A%0AI%27d%20like%20an%20access%20code%20for%20the%20live%20demo.%0A%0AThanks%21">Email the FreshAccess team</a>
         </div>
       </div>
     </section>
@@ -212,26 +218,6 @@
               <span>YouTube placeholder, update <code>VIDEO_ID</code> in index.html</span>
             </span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feedback -->
-    <section class="section" id="feedback">
-      <div class="wrap reveal">
-        <p class="kicker">User &amp; partner feedback</p>
-        <h2>What people said after seeing the demo.</h2>
-        <div class="grid-2">
-          <blockquote class="panel quote">
-            <p>“This is great and we would love to implement something like this, we would love anything to help increase access.”</p>
-            <footer>Director, Dept. of Economic Self-Sufficiency</footer>
-          </blockquote>
-          <article class="panel accent">
-            <h3>Target user questions we answer</h3>
-            <p style="margin-bottom:10px">“¿Califico? ¿Cuánto recibiría?”: Do I qualify, and how much would I get?</p>
-            <p>“Me subieron el sueldo. ¿Tengo que avisar?”: My pay went up. Do I have to report it?</p>
-            <p style="margin-top:14px">A rules engine computes amounts. The assistant reads the current rule and shows the source, or says it can’t confirm.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -330,7 +316,7 @@
                 <div class="arch-node arch-node-sm"><strong>PolicyEngine</strong><span>Eligibility math</span></div>
                 <div class="arch-node arch-node-sm"><strong>Hybrid retrieval</strong><span>bge-m3 + BM25, then LLM rerank</span></div>
                 <div class="arch-node arch-node-sm"><strong>Claim filter</strong><span>Cite or abstain</span></div>
-                <div class="arch-node arch-node-sm"><strong>Application PDF</strong><span>Pre-fills SAWS 2+; PII left blank</span></div>
+                <div class="arch-node arch-node-sm"><strong>Application PDF</strong><span>Pre-fills SAWS 2+; personal info not filled in</span></div>
               </div>
             </div>
           </div>
@@ -357,7 +343,7 @@
               </div>
             </div>
           </div>
-          <figcaption>Decoupled front and back end on AWS. Benefit math and the application PDF are deterministic packages on the API, not LLM guesses. Uploaded proofs can be appended to the download. Sessions expire after 48 hours; nothing is submitted to the county.</figcaption>
+          <figcaption>Decoupled front and back end on AWS. Benefit math and the application PDF are deterministic packages on the API, not LLM guesses. Personal information is not filled into the PDF for you. Sessions expire after 48 hours; nothing is submitted to the county.</figcaption>
         </figure>
 
         <div class="grid-2" style="margin-top:28px">
@@ -529,11 +515,36 @@
         <h2>Built by five MIDS students.</h2>
         <p class="lede">Uma · Catalina · Gabby · Vrushti · Maggie, UC Berkeley Master of Information and Data Science, DATASCI 210.</p>
         <div class="team-grid">
-          <div class="person"><div class="avatar" aria-hidden="true">U</div><strong>Uma</strong><span>Front end, agent &amp; partner outreach</span></div>
-          <div class="person"><div class="avatar" aria-hidden="true">C</div><strong>Catalina</strong><span>Engine, judge, agent &amp; database</span></div>
-          <div class="person"><div class="avatar" aria-hidden="true">G</div><strong>Gabby</strong><span>Application fill &amp; OCR evaluation</span></div>
-          <div class="person"><div class="avatar" aria-hidden="true">V</div><strong>Vrushti</strong><span>Synth data, gold sets &amp; denial letters</span></div>
-          <div class="person"><div class="avatar" aria-hidden="true">M</div><strong>Maggie</strong><span>Apps, infrastructure &amp; harnesses</span></div>
+          <div class="person">
+            <div class="avatar"><img src="assets/uma.jpeg" alt="Uma Krishnan" width="88" height="88" /></div>
+            <strong><a href="mailto:umakrishnan@ischool.berkeley.edu">Uma</a></strong>
+            <span>Front end, agent &amp; partner outreach</span>
+            <a class="mail" href="mailto:umakrishnan@ischool.berkeley.edu">umakrishnan@ischool.berkeley.edu</a>
+          </div>
+          <div class="person">
+            <div class="avatar"><img src="assets/catalina.png" alt="Catalina Villouta" width="88" height="88" /></div>
+            <strong><a href="mailto:catalinavillouta@ischool.berkeley.edu">Catalina</a></strong>
+            <span>Engine, judge, prompts &amp; database</span>
+            <a class="mail" href="mailto:catalinavillouta@ischool.berkeley.edu">catalinavillouta@ischool.berkeley.edu</a>
+          </div>
+          <div class="person">
+            <div class="avatar"><img src="assets/gabby.png" alt="Gabriella Tom" width="88" height="88" /></div>
+            <strong><a href="mailto:gabriella_tom@ischool.berkeley.edu">Gabby</a></strong>
+            <span>Application fill &amp; OCR evaluation</span>
+            <a class="mail" href="mailto:gabriella_tom@ischool.berkeley.edu">gabriella_tom@ischool.berkeley.edu</a>
+          </div>
+          <div class="person">
+            <div class="avatar"><img src="assets/vrushti.jpg" alt="Vrushti" width="88" height="88" /></div>
+            <strong><a href="mailto:vrushtid@ischool.berkeley.edu">Vrushti</a></strong>
+            <span>Synth data, gold sets &amp; denial letters</span>
+            <a class="mail" href="mailto:vrushtid@ischool.berkeley.edu">vrushtid@ischool.berkeley.edu</a>
+          </div>
+          <div class="person">
+            <div class="avatar"><img src="assets/maggie.jpeg" alt="Maggie Royal" width="88" height="88" /></div>
+            <strong><a href="mailto:mroyal7@ischool.berkeley.edu">Maggie</a></strong>
+            <span>Apps, infrastructure &amp; harnesses</span>
+            <a class="mail" href="mailto:mroyal7@ischool.berkeley.edu">mroyal7@ischool.berkeley.edu</a>
+          </div>
         </div>
       </div>
     </section>
@@ -544,11 +555,11 @@
         <div class="cta-bar">
           <div>
             <p class="kicker" style="color:var(--gold);margin-bottom:6px">Resources</p>
-            <p>Live demo, walkthrough video, and official CalFresh information.</p>
+            <p>Live demo, access code request, and official CalFresh information.</p>
           </div>
           <div class="actions">
             <a class="btn btn-coral" href="https://we-2de287f3f06547ba8ccbeb857c38397c.ecs.us-east-1.on.aws/" target="_blank" rel="noopener">Demo</a>
-            <a class="btn btn-outline" href="#demo">Video</a>
+            <a class="btn btn-outline" href="mailto:umakrishnan@ischool.berkeley.edu,catalinavillouta@ischool.berkeley.edu,gabriella_tom@ischool.berkeley.edu,vrushtid@ischool.berkeley.edu,mroyal7@ischool.berkeley.edu?subject=FreshAccess%20demo%20access%20code&amp;body=Hi%20FreshAccess%20team%2C%0A%0AI%27d%20like%20an%20access%20code%20for%20the%20live%20demo.%0A%0AThanks%21">Access code</a>
             <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="https://www.cdss.ca.gov/calfresh" target="_blank" rel="noopener">About CalFresh</a>
           </div>
         </div>
