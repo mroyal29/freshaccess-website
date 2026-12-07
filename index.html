@@ -74,11 +74,11 @@
         <span>of eligible Spanish speakers are not enrolled</span>
       </div>
       <div class="stat">
-        <strong>90.4%</strong>
-        <span>of answers with no wrong statement (golden v4)</span>
+        <strong>94.5%</strong>
+        <span>of answers with no wrong statement (golden v5)</span>
       </div>
       <div class="stat">
-        <strong>8.2%</strong>
+        <strong>5.5%</strong>
         <span>wrong answers overall across 1,030 graded turns</span>
       </div>
     </div>
@@ -279,7 +279,7 @@
 
         <div class="flow" aria-label="Agent loop">
           <span>You ask</span><i>→</i>
-          <span>Agent (GLM-5)</span><i>→</i>
+          <span>Agent (Amazon Ergo)</span><i>→</i>
           <span>Search / Open / Estimate</span><i>→</i>
           <span>Claim filter</span><i>→</i>
           <span>Reply + sources</span>
@@ -327,7 +327,7 @@
               <div class="arch-subgrid arch-subgrid-5">
                 <div class="arch-node arch-node-sm"><strong>Voice → text</strong><span>Modal GPU · Whisper</span></div>
                 <div class="arch-node arch-node-sm"><strong>OCR / docs</strong><span>Modal GPU</span></div>
-                <div class="arch-node arch-node-sm"><strong>LLM · GLM-5</strong><span>AWS Bedrock · thinking on</span></div>
+                <div class="arch-node arch-node-sm"><strong>LLM · Amazon Ergo</strong><span>AWS Bedrock · thinking on</span></div>
                 <div class="arch-node arch-node-sm"><strong>Knowledge DB</strong><span>Amazon RDS · pgvector</span></div>
                 <div class="arch-node arch-node-sm"><strong>Chat sessions</strong><span>Amazon RDS · 48h TTL</span></div>
               </div>
@@ -399,7 +399,7 @@
             </thead>
             <tbody>
               <tr><td>Kimi K2.5 · LangGraph</td><td>on</td><td>60%</td><td>8%</td><td>$7.58</td><td>67 s</td></tr>
-              <tr class="chosen"><td>GLM-5 · LangGraph (chosen)</td><td>on</td><td>53%</td><td>12%</td><td>$3.13</td><td>24 s</td></tr>
+              <tr class="chosen"><td>GLM-5 · LangGraph (ablation pick)</td><td>on</td><td>53%</td><td>12%</td><td>$3.13</td><td>24 s</td></tr>
               <tr><td>Kimi K2.5 · Strands</td><td>on</td><td>57%</td><td>13%</td><td>$4.81</td><td>20 s</td></tr>
               <tr><td>GLM-5 · Strands</td><td>on</td><td>48%</td><td>12%</td><td>$3.80</td><td>17 s</td></tr>
               <tr><td>Qwen3-235B (baseline)</td><td>off</td><td>41%</td><td>21%</td><td>$0.78</td><td>24 s</td></tr>
@@ -408,22 +408,41 @@
         </div>
         <p class="note">Cost = model cost for the subset. GLM-5 on Strands gave no answer on 7% of turns. Full table in the final presentation.</p>
 
-        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Final model: GLM-5 with thinking</h3>
-        <p class="lede">As accurate as Kimi at about 40% of the cost on the full golden v4 set (1,030 graded turns).</p>
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Final model: Amazon Ergo with thinking</h3>
+        <p class="lede">On the full golden v5 set (334 conversations, 1,030 graded turns), Amazon Ergo beat the ablation pick, GLM-5. It had the fewest wrong answers we have measured.</p>
         <div class="metric-row">
           <div class="metric">
-            <strong>90.4%</strong>
-            <span>correct or incomplete, no wrong statement (Kimi: 90.8%)</span>
+            <strong>94.5%</strong>
+            <span>correct or incomplete, no wrong statement (GLM-5: 90.1%)</span>
           </div>
           <div class="metric">
-            <strong>24 s</strong>
-            <span>median wait per answer (Kimi: 59 s)</span>
+            <strong>19 s</strong>
+            <span>median wait per answer (GLM-5: 28 s)</span>
           </div>
           <div class="metric">
-            <strong>$8.42</strong>
-            <span>model cost for all 1,030 turns (Kimi: $21.24)</span>
+            <strong>$0.026</strong>
+            <span>model cost per answer (GLM-5: $0.008)</span>
           </div>
         </div>
+        <div class="table-wrap" style="margin:28px 0">
+          <table>
+            <thead>
+              <tr>
+                <th>Model · harness (thinking on)</th>
+                <th>Correct</th>
+                <th>Correct or incomplete</th>
+                <th>Wrong</th>
+                <th>No answer</th>
+                <th>Median wait</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="chosen"><td>Amazon Ergo · LangGraph (chosen)</td><td>65.0%</td><td>94.5%</td><td>5.5%</td><td>0.0%</td><td>19 s</td></tr>
+              <tr><td>GLM-5 · LangGraph</td><td>58.7%</td><td>90.1%</td><td>9.0%</td><td>0.9%</td><td>28 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Both ran on the same day. Ergo against GLM-5: correct +6.3 points (95% CI +3.3 to +9.3), wrong −3.5 points (95% CI −5.7 to −1.4). Cost per answer was measured on the live prompts. Strands ran only on the subset above.</p>
       </div>
     </section>
 
@@ -432,24 +451,24 @@
       <div class="wrap reveal">
         <p class="kicker">Results</p>
         <h2>Where it works, and where it still struggles.</h2>
-        <p class="lede">GLM-5 with thinking, best full run on golden v4. Overall wrong rate: <strong>8.2%</strong> across 1,030 graded turns.</p>
+        <p class="lede">Amazon Ergo with thinking on golden v5. Overall wrong rate: <strong>5.5%</strong> across 1,030 graded turns. Spanish 5.5%, English 5.7%.</p>
         <div class="split">
           <div class="good">
             <article class="panel">
               <h3>Works well</h3>
-              <p>“What if…” questions: <span class="rate">0%</span> wrong</p>
               <p>User corrects a fact: <span class="rate">0%</span> wrong</p>
-              <p>Benefit estimates mid-chat: <span class="rate">4%</span> wrong</p>
-              <p>Questions in Spanish: <span class="rate">8%</span> wrong</p>
+              <p>“What if…” questions: <span class="rate">0%</span> wrong</p>
+              <p>Public charge: <span class="rate">0%</span> wrong</p>
+              <p>Benefit estimates mid-chat: <span class="rate">3%</span> wrong</p>
             </article>
           </div>
           <div class="bad">
             <article class="panel">
               <h3>Still struggles</h3>
-              <p>Chaining 3 rules at once: <span class="rate">17%</span> wrong</p>
-              <p>Public charge: <span class="rate">16%</span> wrong</p>
+              <p>Chaining several rules: <span class="rate">18%</span> wrong</p>
               <p>Immigration referrals: <span class="rate">16%</span> wrong</p>
-              <p>Follow-up questions: <span class="rate">14%</span> wrong</p>
+              <p>Follow-up questions: <span class="rate">10%</span> wrong</p>
+              <p>Question after small talk: <span class="rate">7%</span> wrong</p>
             </article>
           </div>
         </div>
@@ -478,7 +497,7 @@
           <article class="panel">
             <span class="stage-num">03</span>
             <h3>The right model</h3>
-            <p>Nine experiments for about $104, GLM-5 with thinking matches top accuracy at far lower cost and latency.</p>
+            <p>Nine experiments for about $104 narrowed the field. On the full test set, Amazon Ergo with thinking had the fewest wrong answers and the shortest wait.</p>
           </article>
         </div>
         <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0 0 12px">Roadmap</h3>
