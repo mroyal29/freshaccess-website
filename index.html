@@ -75,11 +75,11 @@
       </div>
       <div class="stat">
         <strong>94.5%</strong>
-        <span>of answers with no wrong statement (golden v5)</span>
+        <span>of answers with no wrong statement on our full test set</span>
       </div>
       <div class="stat">
         <strong>5.5%</strong>
-        <span>wrong answers overall across 1,030 graded turns</span>
+        <span>wrong answers overall across 1,030 graded answers</span>
       </div>
     </div>
 
@@ -365,7 +365,7 @@
         <p class="kicker">Model evaluation</p>
         <h2>We tested the judge before we trusted the scores.</h2>
         <p class="lede">
-          Every assistant reply on the golden set is graded Correct · Incomplete · Wrong by gpt-oss-120b (a different model family than the assistant), reading the answer next to policy text and a verified answer key.
+          Our test set is 334 realistic conversations in English and Spanish, 1,030 answers in all. Every assistant reply is graded Correct · Incomplete · Wrong by gpt-oss-120b (a different model family than the assistant), reading the answer next to policy text and a verified answer key.
         </p>
 
         <div class="metric-row">
@@ -383,8 +383,8 @@
           </div>
         </div>
 
-        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0 0 12px">Ablation: turning on “thinking” mattered most</h3>
-        <p class="lede">Nine harness × model setups on a hard 145-conversation / 350-turn subset. Baseline: Qwen3-235B without thinking (41% correct, 21% wrong).</p>
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0 0 12px">Round 1, ablation: turning on “thinking” mattered most</h3>
+        <p class="lede">Nine harness × model setups on a hard subset of the November test set (145 conversations, 350 answers). Baseline: Qwen3-235B without thinking (41% correct, 21% wrong).</p>
         <div class="table-wrap" style="margin-bottom:28px">
           <table>
             <thead>
@@ -406,10 +406,11 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Cost = model cost for the subset. GLM-5 on Strands gave no answer on 7% of turns. Full table in the final presentation.</p>
+        <p class="note">Cost = model cost for the subset. GLM-5 on Strands gave no answer on 7% of questions. Full table in the final presentation.</p>
 
-        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Final model: Amazon Ergo with thinking</h3>
-        <p class="lede">On the full golden v5 set (334 conversations, 1,030 graded turns), Amazon Ergo beat the ablation pick, GLM-5. It had the fewest wrong answers we have measured.</p>
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Round 2, final model: Amazon Ergo with thinking</h3>
+        <p class="lede">December: Amazon Ergo came out after round 1, so we ran it against the round 1 pick, GLM-5, on the full December test set (334 conversations, 1,030 graded answers). Ergo had the fewest wrong answers we have measured.</p>
+        <p class="note" style="margin-bottom:20px"><strong>The two rounds used different tests, so compare models within a table, not across tables.</strong> Round 1 used a hard subset of the November test set. Round 2 used the full December test set, which replaced 70 Spanish conversations with English ones and graded answers against newer policy data. That is why GLM-5 scores differently in the two tables.</p>
         <div class="metric-row">
           <div class="metric">
             <strong>94.5%</strong>
@@ -442,7 +443,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Both ran on the same day. Ergo against GLM-5: correct +6.3 points (95% CI +3.3 to +9.3), wrong −3.5 points (95% CI −5.7 to −1.4). Cost per answer was measured on the live prompts. Strands ran only on the subset above.</p>
+        <p class="note">Both ran on the same day. Ergo against GLM-5: correct +6.3 points (95% CI +3.3 to +9.3), wrong −3.5 points (95% CI −5.7 to −1.4). Cost per answer was measured on the live prompts. Strands ran only in round 1.</p>
       </div>
     </section>
 
@@ -451,7 +452,7 @@
       <div class="wrap reveal">
         <p class="kicker">Results</p>
         <h2>Where it works, and where it still struggles.</h2>
-        <p class="lede">Amazon Ergo with thinking on golden v5. Overall wrong rate: <strong>5.5%</strong> across 1,030 graded turns. Spanish 5.5%, English 5.7%.</p>
+        <p class="lede">Amazon Ergo with thinking on the full test set. Overall wrong rate: <strong>5.5%</strong> across 1,030 graded answers. Spanish 5.5%, English 5.7%.</p>
         <div class="split">
           <div class="good">
             <article class="panel">
