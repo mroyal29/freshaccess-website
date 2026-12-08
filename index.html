@@ -209,45 +209,24 @@
         <p class="lede">
           Three short videos: an introduction, a sample user demo, and a denial letter demo.
         </p>
-        <!-- TODO: to add a video, put its link on that card's <a class="video-placeholder">,
-             e.g. <a class="video-placeholder" href="https://www.youtube.com/watch?v=..." target="_blank" rel="noopener">
-             "Video coming soon" switches to "Watch: ..." once the href is there. -->
         <div class="video-list">
           <details class="video-card" open>
             <summary>
               <span class="video-card-text"><strong>Introduction</strong><span>An overview of FreshAccess and its general uses.</span></span>
             </summary>
-            <a class="video-placeholder" target="_blank" rel="noopener">
-              <span class="video-play" aria-hidden="true">▶</span>
-              <span class="video-label">
-                <strong class="video-soon">Video coming soon</strong>
-                <strong class="video-ready">Watch: Introduction</strong>
-              </span>
-            </a>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/OQVL-rj9MJo?enablejsapi=1&amp;rel=0" title="FreshAccess introduction video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </details>
           <details class="video-card">
             <summary>
               <span class="video-card-text"><strong>Sample user demo</strong><span>A walkthrough of FreshAccess from a sample user’s point of view.</span></span>
             </summary>
-            <a class="video-placeholder" target="_blank" rel="noopener">
-              <span class="video-play" aria-hidden="true">▶</span>
-              <span class="video-label">
-                <strong class="video-soon">Video coming soon</strong>
-                <strong class="video-ready">Watch: Sample user demo</strong>
-              </span>
-            </a>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/i4LsHMkPQV0?enablejsapi=1&amp;rel=0" title="FreshAccess sample user demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </details>
           <details class="video-card">
             <summary>
               <span class="video-card-text"><strong>Denial letter demo</strong><span>How FreshAccess helps with a CalFresh denial letter.</span></span>
             </summary>
-            <a class="video-placeholder" target="_blank" rel="noopener">
-              <span class="video-play" aria-hidden="true">▶</span>
-              <span class="video-label">
-                <strong class="video-soon">Video coming soon</strong>
-                <strong class="video-ready">Watch: Denial letter demo</strong>
-              </span>
-            </a>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/-o6YuAiVRu0?enablejsapi=1&amp;rel=0" title="FreshAccess denial letter demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </details>
         </div>
       </div>
@@ -702,6 +681,15 @@
     const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Pause a video when its card is collapsed.
+    document.querySelectorAll(".video-card").forEach((card) => {
+      card.addEventListener("toggle", () => {
+        if (card.open) return;
+        card.querySelector("iframe").contentWindow.postMessage(
+          JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "https://www.youtube-nocookie.com");
+      });
+    });
 
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
