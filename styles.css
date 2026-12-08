@@ -324,11 +324,12 @@ tr.chosen td { background: var(--teal-tint); font-weight: 600; }
 
 .team-grid { display: grid; gap: 16px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .person {
+  display: flex; flex-direction: column; align-items: center;
   text-align: center; padding: 22px 12px; background: var(--white);
   border: 1px solid var(--hair); border-radius: 12px;
 }
 .avatar {
-  width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 50%;
+  width: 88px; height: 88px; flex: none; margin: 0 auto 12px; border-radius: 50%;
   display: grid; place-items: center; overflow: hidden;
   background: var(--teal-tint); color: var(--navy);
   font-family: Montserrat, system-ui, sans-serif; font-weight: 800; font-size: 22px;
@@ -345,6 +346,11 @@ tr.chosen td { background: var(--teal-tint); font-weight: 600; }
   font-size: 12px; color: var(--teal); text-decoration: none; word-break: break-all;
 }
 .person .mail:hover { text-decoration: underline; }
+.person .linkedin {
+  margin-top: auto; padding-top: 8px;
+  font-size: 14px; font-weight: 600; color: var(--navy);
+}
+.person .linkedin:hover { color: var(--teal); }
 
 .access-box {
   margin-top: 20px; padding: 22px 24px;
@@ -383,39 +389,31 @@ tr.chosen td { background: var(--teal-tint); font-weight: 600; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .footer small { display: block; max-width: 70ch; line-height: 1.45; }
 
-/* ---------- video placeholder ---------- */
-.video { max-width: 860px; }
-.video-placeholder {
-  display: flex; align-items: center; gap: 20px;
-  min-height: 280px; padding: 28px 32px;
-  border-radius: 12px; text-decoration: none;
-  background:
-    radial-gradient(ellipse 70% 80% at 20% 30%, rgba(26, 154, 160, .35), transparent 55%),
-    linear-gradient(135deg, var(--navy-dark), var(--navy));
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, .12);
-  box-shadow: 0 12px 32px rgba(12, 51, 73, .18);
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+/* ---------- video cards ---------- */
+.video-list { display: grid; gap: 16px; max-width: 860px; }
+.video-card {
+  background: var(--white); border: 1px solid var(--hair); border-radius: 12px;
 }
-.video-placeholder:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 40px rgba(12, 51, 73, .22);
+.video-card summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 24px; border-radius: 12px; cursor: pointer; list-style: none;
 }
-.video-play {
-  flex: none; width: 64px; height: 64px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--coral); color: var(--white);
-  font-size: 22px; padding-left: 4px;
+.video-card summary::-webkit-details-marker { display: none; }
+.video-card summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+  border-right: 3px solid var(--teal); border-bottom: 3px solid var(--teal);
+  transform: rotate(45deg); transition: transform .2s var(--ease);
 }
-.video-label { display: flex; flex-direction: column; gap: 6px; }
-.video-label strong {
+.video-card[open] summary::after { transform: rotate(225deg); }
+.video-card-text { display: flex; flex-direction: column; gap: 4px; }
+.video-card-text strong {
   font-family: Montserrat, system-ui, sans-serif;
-  font-size: 22px; font-weight: 800;
+  font-size: 20px; font-weight: 800; color: var(--navy);
 }
-.video-label span { color: rgba(255, 255, 255, .75); font-size: 16px; }
-.video-label code {
-  font-size: 14px; padding: 1px 6px; border-radius: 4px;
-  background: rgba(255, 255, 255, .12);
+.video-card-text span { color: var(--muted); font-size: 16px; }
+.video-frame {
+  display: block; width: calc(100% - 48px); aspect-ratio: 16 / 9; height: auto;
+  margin: 0 24px 24px; border: 0; border-radius: 12px; background: var(--navy-dark);
 }
 
 /* ---------- architecture diagram ---------- */
@@ -511,7 +509,7 @@ tr.chosen td { background: var(--teal-tint); font-weight: 600; }
 @media (max-width: 900px) {
   .arch-arrow { display: none; }
   .arch-subgrid, .arch-subgrid-4, .arch-subgrid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .video-placeholder { flex-direction: column; align-items: flex-start; min-height: 220px; }
+  .video-frame { width: calc(100% - 24px); margin: 0 12px 12px; }
 }
 @media (max-width: 560px) {
   .arch-subgrid, .arch-subgrid-5 { grid-template-columns: 1fr; }

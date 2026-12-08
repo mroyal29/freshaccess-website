@@ -9,9 +9,11 @@ Static landing page for the UC Berkeley MIDS (DATASCI 210) FreshAccess Capstone.
 
 Open `index.html` in a browser.
 
-## Video demo
+## Video demos
 
-In `index.html`, find `VIDEO_ID` in the `#demo` section and replace it with your YouTube video id (and optionally swap the placeholder block for an iframe embed).
+The `#demo` section of `index.html` has three expandable cards: Introduction, Sample user demo, and Denial letter demo. Each card embeds a YouTube video. To change one, replace the video id in that card's `<iframe>` `src`.
+
+YouTube embeds may show an error when `index.html` is opened directly as a file. To preview them, run `python3 -m http.server 8000` in this folder and open http://localhost:8000.
 
 ## GitHub Pages
 
