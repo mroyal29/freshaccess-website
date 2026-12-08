@@ -399,18 +399,45 @@
             </thead>
             <tbody>
               <tr><td>Kimi K2.5 · LangGraph</td><td>on</td><td>60%</td><td>8%</td><td>$7.58</td><td>67 s</td></tr>
-              <tr class="chosen"><td>GLM-5 · LangGraph (ablation pick)</td><td>on</td><td>53%</td><td>12%</td><td>$3.13</td><td>24 s</td></tr>
-              <tr><td>Kimi K2.5 · Strands</td><td>on</td><td>57%</td><td>13%</td><td>$4.81</td><td>20 s</td></tr>
+              <tr class="chosen"><td>GLM-5 · LangGraph (chosen)</td><td>on</td><td>53%</td><td>12%</td><td>$3.13</td><td>24 s</td></tr>
               <tr><td>GLM-5 · Strands</td><td>on</td><td>48%</td><td>12%</td><td>$3.80</td><td>17 s</td></tr>
+              <tr><td>Kimi K2.5 · Strands</td><td>on</td><td>57%</td><td>13%</td><td>$4.81</td><td>20 s</td></tr>
+              <tr><td>Kimi K2.5 · Strands</td><td>off</td><td>54%</td><td>13%</td><td>$4.48</td><td>16 s</td></tr>
+              <tr><td>GLM-5 · LangGraph</td><td>off</td><td>49%</td><td>14%</td><td>$2.42</td><td>15 s</td></tr>
+              <tr><td>Kimi K2.5 · LangGraph</td><td>off</td><td>48%</td><td>16%</td><td>$3.26</td><td>17 s</td></tr>
+              <tr><td>GLM-5 · Strands</td><td>off</td><td>49%</td><td>18%</td><td>$2.98</td><td>11 s</td></tr>
               <tr><td>Qwen3-235B (baseline)</td><td>off</td><td>41%</td><td>21%</td><td>$0.78</td><td>24 s</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">Cost = model cost for the subset. GLM-5 on Strands gave no answer on 7% of questions. Full table in the final presentation.</p>
+        <p class="note">Cost = model cost for the subset. Wait = median seconds per answer. GLM-5 on Strands gave no answer on 7% of turns.</p>
 
-        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Round 2, final model: Amazon Ergo with thinking</h3>
-        <p class="lede">December: Amazon Ergo came out after round 1, so we ran it against the round 1 pick, GLM-5, on the full December test set (334 conversations, 1,030 graded answers). Ergo had the fewest wrong answers we have measured.</p>
-        <p class="note" style="margin-bottom:20px"><strong>The two rounds used different tests, so compare models within a table, not across tables.</strong> Round 1 used a hard subset of the November test set. Round 2 used the full December test set, which replaced 70 Spanish conversations with English ones and graded answers against newer policy data. That is why GLM-5 scores differently in the two tables.</p>
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Round 2, subset: Amazon Ergo beats GLM-5</h3>
+        <p class="lede">December: Amazon Ergo came out after round 1, so we ran it against the round 1 pick, GLM-5, on a hard Golden v5 subset (113 conversations, 350 answers). Thinking on in all four.</p>
+        <div class="table-wrap" style="margin-bottom:28px">
+          <table>
+            <thead>
+              <tr>
+                <th>Model · harness</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+                <th>No answer</th>
+                <th>Median wait</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="chosen"><td>Amazon Ergo · LangGraph (chosen)</td><td>63%</td><td>7%</td><td>0%</td><td>24 s</td></tr>
+              <tr><td>GLM-5 · LangGraph (round 1 pick)</td><td>55%</td><td>10%</td><td>0.6%</td><td>23 s</td></tr>
+              <tr><td>Amazon Ergo · Strands</td><td>55%</td><td>9%</td><td>0%</td><td>26 s</td></tr>
+              <tr><td>GLM-5 · Strands</td><td>46%</td><td>14%</td><td>8.6%</td><td>22 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Amazon Ergo: open-weight, released Dec 1, 2026, on Bedrock. Full set and cost on the next table.</p>
+
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:28px 0 12px">Final model: Amazon Ergo on the full test set</h3>
+        <p class="lede">Ergo against GLM-5 on the full Golden v5 set (334 conversations, 1,030 graded answers). Ergo had the fewest wrong answers we have measured.</p>
+        <p class="note" style="margin-bottom:20px"><strong>The rounds used different tests, so compare models within a table, not across tables.</strong> Round 1 used a hard subset of the November test set. Round 2 used Golden v5, which replaced 70 Spanish conversations with English ones and graded answers against newer policy data. That is why GLM-5 scores differently across tables.</p>
         <div class="metric-row">
           <div class="metric">
             <strong>94.5%</strong>
@@ -429,7 +456,7 @@
           <table>
             <thead>
               <tr>
-                <th>Model · harness (thinking on)</th>
+                <th>Setup, thinking on (1,030 turns)</th>
                 <th>Correct</th>
                 <th>Correct or incomplete</th>
                 <th>Wrong</th>
@@ -443,7 +470,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Both ran on the same day. Ergo against GLM-5: correct +6.3 points (95% CI +3.3 to +9.3), wrong −3.5 points (95% CI −5.7 to −1.4). Cost per answer was measured on the live prompts. Strands ran only in round 1.</p>
+        <p class="note">Both ran on the same day. Strands ran only on the subset. Ergo against GLM-5: correct +6.3 points (95% CI +3.3 to +9.3), wrong −3.5 points (95% CI −5.7 to −1.4). Cost per answer was measured on the live prompts.</p>
       </div>
     </section>
 
@@ -483,39 +510,66 @@
     <section class="section band-tint" id="takeaways">
       <div class="wrap reveal">
         <p class="kicker">Takeaways</p>
-        <h2>Three hard problems solved, and where we go next.</h2>
+        <h2>Hard problems solved, and where we go next.</h2>
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0 0 12px">Lessons learned</h3>
         <div class="grid-3" style="margin-bottom:28px">
           <article class="panel">
             <span class="stage-num">01</span>
-            <h3>Always current</h3>
-            <p>Currency dates, letter links, and a consolidated layer so answers never cite outdated rules.</p>
+            <h3>Evaluation data</h3>
+            <p>We had none, so we built our own.</p>
           </article>
           <article class="panel">
             <span class="stage-num">02</span>
             <h3>A judge we can trust</h3>
-            <p>LLM-as-a-judge calibrated against blind human labels before we used it to pick a model.</p>
+            <p>Checked against people before we used it to pick a model.</p>
           </article>
           <article class="panel">
             <span class="stage-num">03</span>
+            <h3>Always current</h3>
+            <p>Never cites outdated rules.</p>
+          </article>
+          <article class="panel">
+            <span class="stage-num">04</span>
             <h3>The right model</h3>
-            <p>Nine experiments for about $104 narrowed the field. On the full test set, Amazon Ergo with thinking had the fewest wrong answers and the shortest wait.</p>
+            <p>13 experiments tested for just $160. On the full test set, Amazon Ergo with thinking had the fewest wrong answers and the shortest wait.</p>
+          </article>
+          <article class="panel">
+            <span class="stage-num">05</span>
+            <h3>Effective tool use</h3>
+            <p>Rules engine does the math, no hallucinations.</p>
+          </article>
+          <article class="panel">
+            <span class="stage-num">06</span>
+            <h3>Agent prompting</h3>
+            <p>Prompts managed and versioned.</p>
           </article>
         </div>
-        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0 0 12px">Roadmap</h3>
+        <h3 style="font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0 0 12px">With more time</h3>
         <div class="grid-3">
           <article class="panel warn">
-            <h3>Stronger immigration answers</h3>
+            <h3>Even stronger immigration answers</h3>
             <p>Public charge and immigration referrals are the weakest slices today.</p>
           </article>
           <article class="panel warn">
-            <h3>An answer for every question, safely</h3>
-            <p>Raise coverage on multi-rule chains without raising the wrong rate.</p>
+            <h3>Iterative application filling out</h3>
+            <p>Keep tightening the loop between conversation, documents, and the SAWS 2 Plus PDF.</p>
           </article>
           <article class="panel warn">
-            <h3>More states</h3>
+            <h3>Grow to more states</h3>
             <p>Architecture is multi-state by construction: new ingest adapter + gate rules, same agent loop.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="section band-white" id="impact">
+      <div class="wrap reveal">
+        <p class="kicker">Impact</p>
+        <h2>We believe FreshAccess can help close the gap on food insecurity.</h2>
+        <p class="lede">
+          We pitched FreshAccess to San Mateo County’s Department of Economic Self-Sufficiency.
+        </p>
       </div>
     </section>
 
@@ -562,7 +616,7 @@
           <div class="person">
             <div class="avatar"><img src="assets/maggie.jpeg" alt="Maggie Royal" width="88" height="88" /></div>
             <strong><a href="mailto:mroyal7@ischool.berkeley.edu">Maggie</a></strong>
-            <span>Apps, infrastructure &amp; harnesses</span>
+            <span>Infrastructure, website,<br />ML model serving &amp; harnesses</span>
             <a class="mail" href="mailto:mroyal7@ischool.berkeley.edu">mroyal7@ischool.berkeley.edu</a>
           </div>
         </div>
