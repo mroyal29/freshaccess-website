@@ -23,7 +23,7 @@
       <ul class="nav-links" aria-label="Sections">
         <li><a href="#problem">Problem</a></li>
         <li><a href="#product">Product</a></li>
-        <li><a href="#demo">Video</a></li>
+        <li><a href="#demo">Videos</a></li>
         <li><a href="#approach">Approach</a></li>
         <li><a href="#evaluation">Evaluation</a></li>
         <li><a href="#team">Team</a></li>
@@ -201,23 +201,54 @@
       </div>
     </section>
 
-    <!-- Video demo -->
+    <!-- Video demos -->
     <section class="section band-tint" id="demo">
       <div class="wrap reveal">
-        <p class="kicker">Video demo</p>
+        <p class="kicker">Video demos</p>
         <h2>See FreshAccess in action.</h2>
         <p class="lede">
-          A short walkthrough for applicants and reviewers. Replace the placeholder link below with your YouTube URL when the recording is ready.
+          Three short videos: an introduction, a sample user demo, and a denial letter demo.
         </p>
-        <!-- TODO: swap VIDEO_ID for the real YouTube id, e.g. dQw4w9WgXcQ -->
-        <div class="video">
-          <a class="video-placeholder" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener">
-            <span class="video-play" aria-hidden="true">▶</span>
-            <span class="video-label">
-              <strong>Video demo coming soon</strong>
-              <span>YouTube placeholder, update <code>VIDEO_ID</code> in index.html</span>
-            </span>
-          </a>
+        <!-- TODO: to add a video, put its link on that card's <a class="video-placeholder">,
+             e.g. <a class="video-placeholder" href="https://www.youtube.com/watch?v=..." target="_blank" rel="noopener">
+             "Video coming soon" switches to "Watch: ..." once the href is there. -->
+        <div class="video-list">
+          <details class="video-card" open>
+            <summary>
+              <span class="video-card-text"><strong>Introduction</strong><span>An overview of FreshAccess and its general uses.</span></span>
+            </summary>
+            <a class="video-placeholder" target="_blank" rel="noopener">
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-label">
+                <strong class="video-soon">Video coming soon</strong>
+                <strong class="video-ready">Watch: Introduction</strong>
+              </span>
+            </a>
+          </details>
+          <details class="video-card">
+            <summary>
+              <span class="video-card-text"><strong>Sample user demo</strong><span>A walkthrough of FreshAccess from a sample user’s point of view.</span></span>
+            </summary>
+            <a class="video-placeholder" target="_blank" rel="noopener">
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-label">
+                <strong class="video-soon">Video coming soon</strong>
+                <strong class="video-ready">Watch: Sample user demo</strong>
+              </span>
+            </a>
+          </details>
+          <details class="video-card">
+            <summary>
+              <span class="video-card-text"><strong>Denial letter demo</strong><span>How FreshAccess helps with a CalFresh denial letter.</span></span>
+            </summary>
+            <a class="video-placeholder" target="_blank" rel="noopener">
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-label">
+                <strong class="video-soon">Video coming soon</strong>
+                <strong class="video-ready">Watch: Denial letter demo</strong>
+              </span>
+            </a>
+          </details>
         </div>
       </div>
     </section>
@@ -540,30 +571,35 @@
             <strong><a href="mailto:umakrishnan@ischool.berkeley.edu">Uma</a></strong>
             <span>Web app, agent tuning, voice enablement, policy engine, user research</span>
             <a class="mail" href="mailto:umakrishnan@ischool.berkeley.edu">umakrishnan@ischool.berkeley.edu</a>
+            <a class="linkedin" href="https://www.linkedin.com/in/uma-krishnan/" target="_blank" rel="noopener" aria-label="Uma on LinkedIn">LinkedIn</a>
           </div>
           <div class="person">
             <div class="avatar"><img src="assets/catalina.png" alt="Catalina Villouta" width="88" height="88" /></div>
             <strong><a href="mailto:catalinavillouta@ischool.berkeley.edu">Catalina</a></strong>
             <span>Built the core system: agent, evaluation, policy engine &amp; database</span>
             <a class="mail" href="mailto:catalinavillouta@ischool.berkeley.edu">catalinavillouta@ischool.berkeley.edu</a>
+            <a class="linkedin" href="https://www.linkedin.com/in/catalina-villouta/" target="_blank" rel="noopener" aria-label="Catalina on LinkedIn">LinkedIn</a>
           </div>
           <div class="person">
             <div class="avatar"><img src="assets/gabby.png" alt="Gabriella Tom" width="88" height="88" /></div>
             <strong><a href="mailto:gabriella_tom@ischool.berkeley.edu">Gabby</a></strong>
-            <span>Application autofill, web app UI, chat experience, agent prompting, demo setup, OCR</span>
+            <span>Application autofill, web app UI, chat experience, OCR</span>
             <a class="mail" href="mailto:gabriella_tom@ischool.berkeley.edu">gabriella_tom@ischool.berkeley.edu</a>
+            <a class="linkedin" href="https://www.linkedin.com/in/gabriella-t-55778a157/" target="_blank" rel="noopener" aria-label="Gabby on LinkedIn">LinkedIn</a>
           </div>
           <div class="person">
             <div class="avatar"><img src="assets/vrushti.jpg" alt="Vrushti" width="88" height="88" /></div>
             <strong><a href="mailto:vrushtid@ischool.berkeley.edu">Vrushti</a></strong>
             <span>Synth data, gold sets &amp; denial letters</span>
             <a class="mail" href="mailto:vrushtid@ischool.berkeley.edu">vrushtid@ischool.berkeley.edu</a>
+            <a class="linkedin" href="https://www.linkedin.com/in/vrushti-dalal-8003141b1/" target="_blank" rel="noopener" aria-label="Vrushti on LinkedIn">LinkedIn</a>
           </div>
           <div class="person">
             <div class="avatar"><img src="assets/maggie.jpeg" alt="Maggie Royal" width="88" height="88" /></div>
             <strong><a href="mailto:mroyal7@ischool.berkeley.edu">Maggie</a></strong>
             <span>Apps, infrastructure &amp; harnesses</span>
             <a class="mail" href="mailto:mroyal7@ischool.berkeley.edu">mroyal7@ischool.berkeley.edu</a>
+            <a class="linkedin" href="https://www.linkedin.com/in/maggie-royal/" target="_blank" rel="noopener" aria-label="Maggie on LinkedIn">LinkedIn</a>
           </div>
         </div>
       </div>
@@ -596,7 +632,7 @@
         </a>
         <ul class="footer-links">
           <li><a href="https://we-2de287f3f06547ba8ccbeb857c38397c.ecs.us-east-1.on.aws/" target="_blank" rel="noopener">Demo</a></li>
-          <li><a href="#demo">Video</a></li>
+          <li><a href="#demo">Videos</a></li>
           <li><a href="https://benefitscal.com" target="_blank" rel="noopener">BenefitsCal</a></li>
         </ul>
       </div>
