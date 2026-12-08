@@ -2,7 +2,7 @@
 
 Static landing page for the UC Berkeley MIDS (DATASCI 210) FreshAccess Capstone.
 
-- **Live demo (MVP):** https://we-2de287f3f06547ba8ccbeb857c38397c.ecs.us-east-1.on.aws/
+- **Live demo (MVP):** https://chat.freshaccess.app/
 - The product source repo is private and is not linked from this site.
 
 ## Local preview
