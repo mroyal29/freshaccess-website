@@ -11,7 +11,9 @@ Open `index.html` in a browser.
 
 ## Video demos
 
-The `#demo` section of `index.html` has three expandable cards: Introduction, Sample user demo, and Denial letter demo. To add a video, put `href="<video link>"` on that card's `<a class="video-placeholder">`. The card says "Video coming soon" until the link is there.
+The `#demo` section of `index.html` has three expandable cards: Introduction, Sample user demo, and Denial letter demo. Each card embeds a YouTube video. To change one, replace the video id in that card's `<iframe>` `src`.
+
+YouTube embeds may show an error when `index.html` is opened directly as a file. To preview them, run `python3 -m http.server 8000` in this folder and open http://localhost:8000.
 
 ## GitHub Pages
 
